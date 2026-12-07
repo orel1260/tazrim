@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="he" dir="rtl" class="light">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#EEF0EA">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="תזרים">
+<title>תזרים</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="brand/icon-180.png">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="shell.css">
+</head>
+<body>
+<!-- Every screen starts hidden. shell.mjs decides what to show. No inline scripts or handlers: the CSP above blocks them. -->
+<div id="boot" class="boot">טוען…</div>
+
+<!-- pairing: shown once per phone -->
+<main id="pair" class="wrap pairwrap" hidden>
+  <h1>חיבור הטלפון</h1>
+  <p class="sub" id="pairWhy"></p>
+  <div class="card">
+    <ol class="steps">
+      <li>לוחצים "צור מפתח ב-GitHub". בעמוד שנפתח, תחת Repository access, בוחרים <b>Only select repositories</b> ואת <b dir="ltr" id="pairRepoName">tazrim-data</b> בלבד. בסוף לוחצים Generate token ומעתיקים.</li>
+      <li>חוזרים לכאן, מדביקים ולוחצים "חבר".</li>
+    </ol>
+    <label class="fl" for="pairDevice">שם המכשיר</label>
+    <input id="pairDevice" class="in" type="text" maxlength="30" placeholder="למשל: האייפון שלי" autocomplete="off">
+    <a id="pairCreate" class="btn ghost" target="_blank" rel="noopener noreferrer" href="#">צור מפתח ב-GitHub</a>
+    <form id="pairForm" autocomplete="on">
+      <input class="vh" type="text" name="username" autocomplete="username" value="תזרים" tabindex="-1" aria-hidden="true">
+      <label class="fl" for="pairKey">המפתח</label>
+      <input id="pairKey" class="in" name="password" type="password" autocomplete="current-password" spellcheck="false" autocapitalize="off" dir="ltr" required>
+      <details class="adv"><summary>מתקדם</summary>
+        <label class="fl" for="pairRepo">ה-repo של הנתונים</label>
+        <input id="pairRepo" class="in" type="text" dir="ltr" spellcheck="false" autocapitalize="off" autocomplete="off">
+      </details>
+      <button id="pairGo" class="btn" type="submit">חבר</button>
+    </form>
+    <p id="pairMsg" class="msg" role="alert" hidden></p>
+  </div>
+  <p class="sub center"><a id="pairDemo" href="?demo">להציץ בנתונים מדומים</a></p>
+</main>
+
+<!-- the app: the approved dashboard (render.js) under a status bar -->
+<div id="app" hidden>
+  <header id="status" class="status">
+    <div class="srow">
+      <button id="menuBtn" class="icon" type="button" aria-label="תפריט" aria-expanded="false">☰</button>
+      <span id="stLine" class="stline"></span>
+      <button id="hideBtn" class="icon" type="button" aria-label="הסתרת סכומים">👁</button>
+      <button id="stRefresh" class="icon" type="button" aria-label="רענון">↻</button>
+      <button id="stGear" class="icon" type="button" aria-label="הגדרות">⚙︎</button>
+    </div>
+    <div id="stBar" class="sbar" role="status" hidden></div>
+  </header>
+  <div id="menu" class="menu" hidden></div>
+  <aside id="side" class="side" aria-label="תפריט"></aside>
+  <main class="wrap">
+    <section id="flow"></section>
+    <section id="spend" hidden></section>
+    <section id="ins" hidden></section>
+    <section id="list" hidden></section>
+    <section id="biz" hidden></section>
+    <div class="foot" id="foot"></div>
+  </main>
+  <nav class="tabs" role="tablist"><div>
+    <button role="tab" data-tab="flow" aria-selected="true">תזרים</button>
+    <button role="tab" data-tab="spend" aria-selected="false">הוצאות</button>
+    <button role="tab" data-tab="ins" aria-selected="false">תובנות<span class="badge" id="badge" hidden></span></button>
+  </div></nav>
+</div>
+
+<!-- settings sheet -->
+<div id="settings" class="sheet" hidden>
+  <div class="wrap">
+    <div class="row"><h1>הגדרות</h1><button id="setClose" class="icon" type="button" aria-label="סגירה">✕</button></div>
+    <div class="card" id="setInfo"></div>
+    <div class="card" id="setHealth"></div>
+    <div class="card">
+      <button id="setRekey" class="btn ghost" type="button">החלף מפתח</button>
+      <button id="setWipe" class="btn danger" type="button">מחק את הנתונים מהטלפון</button>
+    </div>
+    <p class="sub center" id="setVer"></p>
+  </div>
+</div>
+
+<noscript>צריך JavaScript כדי להציג את התזרים.</noscript>
+<script src="render.js"></script>
+<script type="module" src="shell.mjs"></script>
+</body>
+</html>
